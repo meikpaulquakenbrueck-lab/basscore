@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BASSCORE</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <div class="logo">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" />
+            </svg>
+          </div>
+          BASSCORE
+        </div>
+        <nav>
+          <span id="state">Lokal verbunden</span
+          ><button class="ghost" id="quit">Beenden</button>
+        </nav>
+      </header>
+      <section class="lead">
+        <div class="kicker">Audio · Equalizer</div>
+        <h1>Dein Klangprofil</h1>
+        <p>
+          Mische fünf Frequenzbänder, vergleiche mit dem Original und speichere
+          den Mix als WAV.
+        </p>
+      </section>
+      <section class="layout">
+        <div class="stack">
+          <section class="panel">
+            <div class="between">
+              <h2>Spektrum</h2>
+              <span id="mode" class="tag">Bereit</span>
+            </div>
+            <canvas id="scope" class="plot"></canvas>
+            <div class="between mono minor">
+              <span>32 Hz</span><span>125</span><span>500</span><span>2k</span
+              ><span>8k</span><span>16k</span>
+            </div>
+            <hr />
+            <h2 class="truncate" id="track">Lokale Audiodatei wählen</h2>
+            <audio id="player" controls class="full" preload="metadata"></audio>
+            <div class="actions">
+              <label class="pick primary"
+                >Datei öffnen<input
+                  type="file"
+                  id="file"
+                  accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a" /></label
+              ><button id="share">Tab-Audio</button
+              ><button id="bypass" aria-pressed="false">Original hören</button>
+            </div>
+            <p class="note">
+              Bei Tab-Audio nur einen anderen Tab mit Ton freigeben. Geteilte
+              Videobilder werden nicht verarbeitet. Verwende Kopfhörer und
+              starte mit geringer Lautstärke.
+            </p>
+          </section>
+          <section class="panel">
+            <div class="between">
+              <h2>Ausgabe</h2>
+              <span class="tag">Dynamikkompressor</span>
+            </div>
+            <label class="control"
+              ><span class="between"
+                >Vorverstärkung<output id="preOut"></output></span
+              ><input
+                id="pre"
+                type="range"
+                min="-18"
+                max="3"
+                value="-4"
+                data-unit=" dB"
+                step="0.5"
+            /></label>
+            <div class="between">
+              <p class="note grow">
+                Stereo · 44,1 kHz · 16 Bit<br />Export mit aktivem EQ bis 6
+                Minuten.
+              </p>
+              <button id="save" disabled>WAV exportieren</button>
+            </div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="between">
+            <h2>Equalizer</h2>
+            <button class="ghost" id="flat">Neutral</button>
+          </div>
+          <div class="actions" id="presets"></div>
+          <hr />
+          <label class="control"
+            ><span class="between"
+              >Tiefbass · 60 Hz<output id="b0Out"></output></span
+            ><input
+              id="b0"
+              type="range"
+              min="-12"
+              max="12"
+              value="4"
+              data-unit=" dB"
+              step="0.5" /></label
+          ><label class="control"
+            ><span class="between"
+              >Bass · 160 Hz<output id="b1Out"></output></span
+            ><input
+              id="b1"
+              type="range"
+              min="-12"
+              max="12"
+              value="2"
+              data-unit=" dB"
+              step="0.5" /></label
+          ><label class="control"
+            ><span class="between"
+              >Mitten · 600 Hz<output id="b2Out"></output></span
+            ><input
+              id="b2"
+              type="range"
+              min="-12"
+              max="12"
+              value="0"
+              data-unit=" dB"
+              step="0.5" /></label
+          ><label class="control"
+            ><span class="between"
+              >Präsenz · 3 kHz<output id="b3Out"></output></span
+            ><input
+              id="b3"
+              type="range"
+              min="-12"
+              max="12"
+              value="0"
+              data-unit=" dB"
+              step="0.5" /></label
+          ><label class="control"
+            ><span class="between"
+              >Höhen · 10 kHz<output id="b4Out"></output></span
+            ><input
+              id="b4"
+              type="range"
+              min="-12"
+              max="12"
+              value="1"
+              data-unit=" dB"
+              step="0.5"
+          /></label>
+          <hr />
+          <button id="headroom" class="full">
+            Übersteuerungsreserve setzen
+          </button>
+          <p class="note">
+            Senkt den Vorpegel um die Summe deiner Anhebungen, höchstens um 18
+            dB. Bei Verzerrung die Bänder weiter absenken.
+          </p>
+        </section>
+      </section>
+      <div id="feedback" role="status" aria-live="polite">Bereit</div>
+      <footer>
+        <span>BASSCORE · 1.0.0</span
+        ><span>Windows x64 &nbsp; / &nbsp; Keine Telemetrie</span>
+      </footer>
+    </main>
+  </body>
+</html>
